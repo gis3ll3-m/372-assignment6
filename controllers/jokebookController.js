@@ -24,19 +24,22 @@ async function getRandomJoke(req, res) {
 }
 
 async function addJoke(req, res){
+    try{
     const {category, setup, delivery} = req.body;
 
     if (!category || !setup || !delivery){
         return res.status(400).json({error: "Missing Info"});
     }
 
+    const result = await model.addJoke(category, setup, delivery);
 
-try{
-    const updated = await model.addJoke(category, setup, delivery);
-    res.json(updated);
-} catch (err) {
-    res.status(400).json({error: err.message});
-}
+    res.json(result);
+
+    } catch(err){
+        console.log("Add joke error: ", err);
+        res.status(500).json({ error: "Server crashed"
+        });
+    }
 }
 
 module.exports = {

@@ -1,12 +1,10 @@
-const { getCategories } = require("../controllers/jokebookController");
-
 const BASE = "/jokebook";
 
 window.addEventListener("load", init);
 
 function init(){
     document.getElementById("randomBtn").addEventListener("click", getRandom);
-    document.getElementById("categoriesBtn").addEventListener("click", getCategories);
+    document.getElementById("categoryBtn").addEventListener("click", getCategoriesList);
     document.getElementById("searchBtn").addEventListener("click", searchCategory);
     document.getElementById("addBtn").addEventListener("click", addJoke);
 }
@@ -21,16 +19,16 @@ async function getRandom(){
     const res = await fetch(`${BASE}/random`);
     const data = await res.json();
 
-    const randomDiv = document.getElementById("random");
-    clearElement(randomDiv);
+    const div = document.getElementById("random");
+    clearElement(div);
 
     const p = document.createElement("p");
     p.textContent = `${data.setup} - ${data.delivery}`;
     
-    randomDiv.appendChild(p);
+    div.appendChild(p);
 }
 
-async function getCategories(){
+async function getCategoriesList(){
     const res = await fetch(`${BASE}/categories`);
     const data = await res.json();
 
@@ -42,13 +40,13 @@ async function getCategories(){
         li.textContent = c.name;
 
         li.addEventListener("click",()=>{
-            getCategories(c.name);
+            getCategory(c.name);
         });
         list.appendChild(li);
     });
 }
 
-async function getCategories(category) {
+async function getCategory(category) {
     const res = await fetch(`${BASE}/category/${category}`);
     const data = await res.json();
 
@@ -64,7 +62,7 @@ async function getCategories(category) {
 
 function searchCategory(){
     const value = document.getElementById("search").value;
-    getCategories(value);
+    getCategory(value);
 }
 
 async function addJoke() {
@@ -80,5 +78,5 @@ async function addJoke() {
         body: JSON.stringify({category, setup, delivery})
     });
 
-    getCategories(category);
+    getCategory(category);
 }

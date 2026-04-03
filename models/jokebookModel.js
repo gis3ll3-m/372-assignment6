@@ -53,7 +53,7 @@ async function addJoke(category, setup, delivery) {
     return await getJokesByCategory(category);
 }
 
-modeule.exports ={
+module.exports ={
     getCategories,
     getJokesByCategory,
     getRandomJoke,
