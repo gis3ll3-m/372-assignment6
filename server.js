@@ -1,19 +1,17 @@
 "use strict";
+require("dotenv").config();
 const express = require("express");
+const cors = require("cors");
 const app = express();
 
-const multer = require("multer");
-app.use(multer().none());
+app.use(cors());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static("public"));
 
+const jokebookRoutes = require('./routes/jokebookRoutes');
 
-const productRoutes = require('./routes/productRoutes');
-const userRoutes = require('./routes/userRoutes');
-
-app.use('/api/products', productRoutes);
-app.use('/api/users', userRoutes);
+app.use('/jokebook', jokebookRoutes);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, function () {
