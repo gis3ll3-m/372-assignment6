@@ -37,7 +37,9 @@ async function getCategoriesList(){
 
     data.forEach(c =>{
         const li = document.createElement("li");
-        li.textContent = c.name;
+        li.textContent = c.name
+        .replace(/([A-Z])/g, "$1")
+        .trim();
 
         li.addEventListener("click",()=>{
             getCategory(c.name);
